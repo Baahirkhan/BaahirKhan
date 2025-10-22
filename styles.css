@@ -1,0 +1,61 @@
+:root{--bg: #0b1220;--card:#121a2b;--text:#e8efff;--muted:#a9b6d3;--accent:#5aa9ff;--accent-2:#7cd4ff;--border:#23314c;--good:#18c964;--bad:#ff5a5f;}
+@media (prefers-color-scheme: light){:root{--bg:#f6f8fc;--card:#ffffff;--text:#0d1530;--muted:#4b5675;--accent:#2b6fff;--accent-2:#1fc1ff;--border:#e6ecf5;--good:#0fa44f;--bad:#e53935;}}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Arial, "Noto Sans", "Apple Color Emoji", "Segoe UI Emoji"; background:linear-gradient(180deg,var(--bg),color-mix(in oklab, var(--bg), #000 5%)); color:var(--text)}
+.container{max-width:1100px;margin:24px auto;padding:0 16px}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+
+.app-header{display:flex;flex-wrap:wrap;align-items:center;gap:12px;justify-content:space-between;padding:16px 16px;border-bottom:1px solid var(--border);backdrop-filter:saturate(1.2) blur(6px);position:sticky;top:0;background:color-mix(in oklab, var(--bg), transparent 5%)}
+.brand{display:flex;align-items:center;gap:10px}
+.brand .logo{font-size:28px}
+.brand h1{font-size:20px;margin:0;font-weight:700}
+.search-form{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.search{position:relative;flex:1;min-width:240px}
+.search input{width:100%;padding:12px 14px;border-radius:12px;border:1px solid var(--border);background:var(--card);color:var(--text);outline:none}
+.search input:focus{border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in oklab, var(--accent), transparent 80%)}
+.suggestions{position:absolute;top:100%;left:0;right:0;background:var(--card);border:1px solid var(--border);border-top:none;border-radius:0 0 12px 12px;overflow:hidden;display:none;z-index:10}
+.suggestions.show{display:block}
+.suggestions button{all:unset;display:block;width:100%;padding:10px 12px;cursor:pointer;color:var(--text)}
+.suggestions button:hover{background:color-mix(in oklab, var(--accent), transparent 85%)}
+
+.btn{appearance:none;border:1px solid var(--border);background:var(--card);color:var(--text);padding:10px 14px;border-radius:12px;cursor:pointer}
+.btn:hover{border-color:var(--accent)}
+.btn.secondary{background:transparent}
+
+.card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:16px;margin:16px 0;box-shadow:0 0 0 1px rgba(0,0,0,0.02)}
+.current{display:grid;grid-template-columns:1fr;gap:16px}
+@media (min-width: 720px){.current{grid-template-columns:1.2fr 1fr}}
+.current-top{display:flex;align-items:center;gap:12px}
+.emoji{font-size:56px;line-height:1}
+.temp{font-size:52px;font-weight:800;letter-spacing:-1px}
+.unit{font-size:.45em;color:var(--muted);margin-left:6px}
+.meta{margin-top:6px;color:var(--muted)}
+.place{font-weight:600;color:var(--text)}
+.metrics{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(2, minmax(0,1fr));gap:10px}
+.metrics li{display:flex;align-items:center;justify-content:space-between;background:color-mix(in oklab, var(--bg), transparent 80%);border:1px solid var(--border);border-radius:12px;padding:10px 12px}
+.metrics span{color:var(--muted)}
+
+.forecast-header{display:flex;align-items:center;justify-content:space-between;padding:0 4px}
+.units{display:flex;gap:6px}
+.chip{appearance:none;border:1px solid var(--border);background:transparent;color:var(--text);padding:6px 10px;border-radius:999px;cursor:pointer;font-weight:600}
+.chip.active{background:color-mix(in oklab, var(--accent), transparent 85%);border-color:var(--accent);color:var(--accent)}
+
+.grid{display:grid;grid-template-columns:repeat(2, minmax(0,1fr));gap:12px}
+@media (min-width: 560px){.grid{grid-template-columns:repeat(3, minmax(0,1fr))}}
+@media (min-width: 860px){.grid{grid-template-columns:repeat(7, minmax(0,1fr))}}
+.day{display:flex;flex-direction:column;gap:8px;padding:12px;border:1px solid var(--border);border-radius:12px;background:color-mix(in oklab, var(--bg), transparent 80%)}
+.day .top{display:flex;align-items:center;justify-content:space-between}
+.day .name{font-weight:700}
+.day .emoji{font-size:28px}
+.day .temps{display:flex;gap:8px;align-items:center}
+.day .hi{font-weight:700}
+.day .lo{color:var(--muted)}
+.day .meta{display:flex;gap:10px;color:var(--muted);font-size:.9em}
+
+.message{max-width:1100px;margin:8px auto 0;padding:0 16px}
+.message .toast{background:color-mix(in oklab, var(--bad), transparent 85%);border:1px solid color-mix(in oklab, var(--bad), transparent 65%);color:var(--text);padding:10px 12px;border-radius:10px}
+.message .info{background:color-mix(in oklab, var(--accent), transparent 85%);border:1px solid color-mix(in oklab, var(--accent), transparent 65%)}
+
+.footer{color:var(--muted);text-align:center;margin:24px 0}
+.footer a{color:var(--accent)}
